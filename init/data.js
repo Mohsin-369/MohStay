@@ -1,5 +1,4 @@
 const sampleListings = [
-
   {
     title: "Mountain Retreat",
     description:
@@ -323,6 +322,162 @@ const sampleListings = [
     price: 1800,
     location: "Costa Rica",
     country: "Costa Rica",
+  },
+  {
+    title: "Luxury Oasis in Santorini",
+    description:
+      "Indulge in the breathtaking views of the caldera from your private infinity pool in this luxury Santorini villa.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1512918766673-bc1230155097?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 4500,
+    location: "Santorini",
+    country: "Greece",
+  },
+  {
+    title: "Cozy Log Cabin in the Rockies",
+    description:
+      "A rustic yet elegant log cabin nestled in the heart of the Rocky Mountains. Perfect for stargazing and hiking.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1449156001437-37c6476df501?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1200,
+    location: "Colorado",
+    country: "United States",
+  },
+  {
+    title: "Eco-Luxe Tent in the Sahara",
+    description:
+      "Sleep under the stars in a luxury tent. Experience the magic of the desert with modern comforts.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1533038590840-1cde6e63f291?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1500,
+    location: "Merzouga",
+    country: "Morocco",
+  },
+  {
+    title: "Chic Loft in Paris",
+    description:
+      "A stylish, light-filled loft in the Marais district. High ceilings, art-filled walls, and city vibes.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2200,
+    location: "Paris",
+    country: "France",
+  },
+  {
+    title: "Boutique Hotel in Kyoto",
+    description:
+      "Immerse yourself in Japanese tradition at this boutique hotel with a private Zen garden and tea room.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2800,
+    location: "Kyoto",
+    country: "Japan",
+  },
+  {
+    title: "Overwater Bungalow in Bora Bora",
+    description:
+      "Direct access to turquoise waters from your private deck. A true bucket-list destination for relaxation.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 5500,
+    location: "Bora Bora",
+    country: "French Polynesia",
+  },
+  {
+    title: "Countryside Manor in Kent",
+    description:
+      "A sprawling historical manor surrounded by English gardens. Perfect for large groups and celebrations.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 3200,
+    location: "Kent",
+    country: "United Kingdom",
+  },
+  {
+    title: "Modern Glass House in Iceland",
+    description:
+      "Watch the Northern Lights from the comfort of this architectural glass masterpiece in the Icelandic wilds.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 3800,
+    location: "Hella",
+    country: "Iceland",
+  },
+  {
+    title: "Venetian Palace Apartment",
+    description:
+      "Stay in a historic palace overlooking the Grand Canal. Marble floors and priceless art everywhere.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1514890547357-a9ee2887ad85?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2600,
+    location: "Venice",
+    country: "Italy",
+  },
+  {
+    title: "Surf Shack in Malibu",
+    description:
+      "Catch waves all day and sleep to the sound of the ocean in this authentic beachfront surf shack.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1800,
+    location: "Malibu",
+    country: "United States",
+  },
+  {
+    title: "Highland Croft in Isle of Skye",
+    description:
+      "A remote and cozy stone croft on the edge of a loch. Peaceful, rugged, and incredibly beautiful.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1100,
+    location: "Isle of Skye",
+    country: "Scotland",
+  },
+  {
+    title: "Riad in the heart of Marrakech",
+    description:
+      "Escape the bustle of the medina in this tranquil courtyard riad with a cool plunge pool.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1400,
+    location: "Marrakech",
+    country: "Morocco",
+  },
+  {
+    title: "Penthouse in Downtown Seoul",
+    description:
+      "Sleek, futuristic, and high above the city center. Experience the best of Seoul from new heights.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1526304640581-d330c95f9410?auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2900,
+    location: "Seoul",
+    country: "South Korea",
   },
 ];
 
