@@ -51,46 +51,46 @@
         }
     </style>
     <div id="filters" class="nav-bar">
-        <div class="filter">
+        <a href="/listings?category=Trending" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-fire"></i></div>
             <p>Trending</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Rooms" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-bed"></i></div>
             <p>Rooms</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Iconic" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-mountain-city"></i></div>
             <p>Iconic</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Mountains" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-mountain"></i></div>
             <p>Mountains</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Castles" class="filter text-dark text-decoration-none">
             <div><i class="fa-brands fa-fort-awesome"></i></div>
             <p>Castles</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Camping" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-campground"></i></div>
             <p>Camping</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Farms" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-cow"></i></div>
             <p>Farms</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Arctic" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-snowflake"></i></div>
             <p>Arctic</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Domes" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-igloo"></i></div>
             <p>Domes</p>
-        </div>
-        <div class="filter">
+        </a>
+        <a href="/listings?category=Boats" class="filter text-dark text-decoration-none">
             <div><i class="fa-solid fa-ship"></i></div>
             <p>Boats</p>
-        </div>
+        </a>
 
 
         <div class="tax-toggle">
@@ -109,8 +109,8 @@
                             <img src="<%= listing.image.url%>" class="card-img-top rounded-4" alt="Listing_image"
                                 style="height: 18rem" />
                             <div class="card-img-overlay d-flex justify-content-end p-3">
-                                <i class="fa-regular fa-heart fs-4 text-white heart-icon"
-                                    onclick="event.preventDefault(); this.classList.toggle('fa-solid'); this.classList.toggle('text-danger');"></i>
+                                <i class="fa-regular fa-heart fs-4 text-white heart-icon <%= currUser && currUser.wishlist && currUser.wishlist.includes(listing._id) ? 'fa-solid text-danger' : '' %>"
+                                    onclick="event.preventDefault(); toggleWishlist('<%= listing._id %>', this);"></i>
                             </div>
                         </div>
                         <div class="card-body px-1 mt-2">
@@ -144,4 +144,26 @@
                 }
             }
         });
+
+        async function toggleWishlist(listingId, element) {
+            try {
+                const response = await fetch(`/wishlist/${listingId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                if (response.redirected) {
+                    window.location.href = response.url; // Redirect to login if not logged in
+                    return;
+                }
+                const data = await response.json();
+                if (data.success) {
+                    element.classList.toggle('fa-solid');
+                    element.classList.toggle('text-danger');
+                }
+            } catch (err) {
+                console.error("Error toggling wishlist", err);
+            }
+        }
     </script>

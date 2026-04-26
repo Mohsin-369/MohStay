@@ -40,15 +40,18 @@ const listingSchema = new Schema({
     type: String,
     enum: [
       "Trending",
-      "Mountains",
       "Rooms",
       "Iconic",
+      "Mountains",
       "Castles",
       "Camping",
       "Farms",
       "Arctic",
+      "Domes",
+      "Boats"
     ],
   },
+  amenities: [String]
 });
 
 //Handling Delete listing means if we delete lsiting the reviews will delete too

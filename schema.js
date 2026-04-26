@@ -7,7 +7,9 @@ module.exports.listingSchema = joi.object({
         price: joi.number().required().min(100),
         location: joi.string().required(),
         country: joi.string().required(),
-        image: joi.string().allow("", null)
+        image: joi.string().allow("", null),
+        category: joi.string().valid("Trending", "Rooms", "Iconic", "Mountains", "Castles", "Camping", "Farms", "Arctic", "Domes", "Boats").allow("", null),
+        amenities: joi.array().items(joi.string()).allow(null, "")
 }).required(),
 });
 

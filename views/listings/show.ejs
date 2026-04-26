@@ -33,10 +33,25 @@
                     <div class="amenities">
                         <h5 class="fw-bold mb-3">What this place offers</h5>
                         <div class="row g-3">
-                            <div class="col-6"><i class="fa-solid fa-wifi me-3"></i> Fast Wi-Fi</div>
-                            <div class="col-6"><i class="fa-solid fa-kitchen-set me-3"></i> Kitchen</div>
-                            <div class="col-6"><i class="fa-solid fa-car me-3"></i> Free parking</div>
-                            <div class="col-6"><i class="fa-solid fa-snowflake me-3"></i> Air conditioning</div>
+                            <% 
+                            const amenityIcons = {
+                                "Fast Wi-Fi": "fa-wifi",
+                                "Kitchen": "fa-kitchen-set",
+                                "Free parking": "fa-car",
+                                "Air conditioning": "fa-snowflake",
+                                "Pool": "fa-water-ladder",
+                                "Hot tub": "fa-hot-tub-person",
+                                "Patio or balcony": "fa-umbrella-beach"
+                            };
+                            if (listing.amenities && listing.amenities.length > 0) {
+                                for(let amenity of listing.amenities) { 
+                                    let iconClass = amenityIcons[amenity] || "fa-check";
+                            %>
+                                <div class="col-6"><i class="fa-solid <%= iconClass %> me-3"></i> <%= amenity %></div>
+                            <%  } 
+                            } else { %>
+                                <div class="col-12 text-muted">No amenities listed</div>
+                            <% } %>
                         </div>
                     </div>
                 </div>
@@ -147,8 +162,19 @@
                         night</div>
                     <div class="text-muted"><i class="fa-solid fa-star me-1 text-danger"></i> 4.8</div>
                 </div>
-                <button class="btn btn-danger w-100 py-3 fw-bold mb-3" style="border-radius: 0.8rem;">Check
-                    Availability</button>
+                <form action="/listings/<%= listing._id %>/bookings" method="POST">
+                    <div class="mb-3 d-flex gap-2">
+                        <div class="w-50">
+                            <label for="checkIn" class="form-label mb-1" style="font-size: 0.8rem; font-weight: bold;">CHECK-IN</label>
+                            <input type="date" name="checkIn" class="form-control" required>
+                        </div>
+                        <div class="w-50">
+                            <label for="checkOut" class="form-label mb-1" style="font-size: 0.8rem; font-weight: bold;">CHECKOUT</label>
+                            <input type="date" name="checkOut" class="form-control" required>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger w-100 py-3 fw-bold mb-3" style="border-radius: 0.8rem;" type="submit">Reserve</button>
+                </form>
                 <p class="text-center text-muted small">You won't be charged yet</p>
                 <div class="d-flex justify-content-between mb-2">
                     <u class="text-muted">Total before taxes</u>

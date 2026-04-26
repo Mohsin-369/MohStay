@@ -17,6 +17,7 @@ const User = require("./models/user.js");
 const listingRouter = require("./routes/listing.js"); //for listing file in routes folder
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const bookingRouter = require("./routes/booking.js");
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -102,6 +103,9 @@ app.use("/listings/:id/reviews", reviewRouter);
 
 //User
 app.use("/", userRouter);
+
+//Bookings
+app.use("/listings/:id/bookings", bookingRouter);
 
 //404 error handler
 app.use((req, res, next) => {

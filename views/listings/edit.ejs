@@ -20,10 +20,9 @@
             <label for="description" class="form-label">Description</label>
             <textarea 
             name="listing[description]" 
-            <%= listing.description%>
             class="form-control"
             required
-            ></textarea> 
+            ><%= listing.description%></textarea> 
             <div class="invalid-feedback">Please enter a short description</div>
         </div>
         <div class="mb-3">
@@ -76,7 +75,33 @@
             required
             />
             <div class="invalid-feedback"> Location should be valid</div>             
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select name="listing[category]" class="form-select" required>
+                <% const categories = ["Trending", "Rooms", "Iconic", "Mountains", "Castles", "Camping", "Farms", "Arctic", "Domes", "Boats"]; %>
+                <% for(let cat of categories) { %>
+                    <option value="<%= cat %>" <%= listing.category === cat ? 'selected' : '' %>><%= cat %></option>
+                <% } %>
+            </select>
+            <div class="invalid-feedback">Please select a category</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Amenities</label>
+            <div class="row">
+                <% const allAmenities = ["Fast Wi-Fi", "Kitchen", "Free parking", "Air conditioning", "Pool", "Hot tub", "Patio or balcony"]; %>
+                <% for(let i = 0; i < allAmenities.length; i++) { %>
+                    <div class="col-6 col-md-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="<%= allAmenities[i] %>" id="amenity<%= i %>" <%= listing.amenities && listing.amenities.includes(allAmenities[i]) ? 'checked' : '' %>>
+                            <label class="form-check-label" for="amenity<%= i %>"><%= allAmenities[i] %></label>
+                        </div>
+                    </div>
+                <% } %>
             </div>
+        </div>
 
         <button class="btn btn-dark edit-btn mt-3">Edit</button>
     </form>

@@ -21,11 +21,24 @@ async function main() {
 
 const initDB = async () => {
   await Listing.deleteMany({});
-  initData.data = initData.data.map((obj) => ({
-    ...obj,
-    owner: "69e47f934b6226a37f399472",
-    geometry: { type: "Point", coordinates: [77.209, 28.6139] }, // Default to New Delhi coordinates
-  }));
+
+  const categories = ["Trending", "Rooms", "Iconic", "Mountains", "Castles", "Camping", "Farms", "Arctic", "Domes", "Boats"];
+  const allAmenities = ["Fast Wi-Fi", "Kitchen", "Free parking", "Air conditioning", "Pool", "Hot tub", "Patio or balcony"];
+
+  initData.data = initData.data.map((obj) => {
+    const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+    const shuffledAmenities = allAmenities.sort(() => 0.5 - Math.random());
+    const randomAmenities = shuffledAmenities.slice(0, Math.floor(Math.random() * 4) + 2); // 2 to 5 amenities
+
+    return {
+      ...obj,
+      owner: "69e47f934b6226a37f399472", // Replace with a valid ObjectId
+      geometry: { type: "Point", coordinates: [77.209, 28.6139] }, // Default to New Delhi coordinates
+      category: randomCategory,
+      amenities: randomAmenities
+    };
+  });
+
   await Listing.insertMany(initData.data);
   console.log("Database initialized with sample data");
 };

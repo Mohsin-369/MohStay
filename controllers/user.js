@@ -42,3 +42,18 @@ module.exports.logout = (req, res, next) => {
     res.redirect("/listings");
   });
 };
+
+module.exports.toggleWishlist = async (req, res) => {
+  const { listingId } = req.params;
+  const user = await User.findById(req.user._id);
+  
+  if (user.wishlist.includes(listingId)) {
+    user.wishlist.pull(listingId);
+    await user.save();
+    return res.json({ success: true, action: 'removed' });
+  } else {
+    user.wishlist.push(listingId);
+    await user.save();
+    return res.json({ success: true, action: 'added' });
+  }
+};

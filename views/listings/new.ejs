@@ -71,6 +71,71 @@
         <div class="invalid-feedback">Location should be valid</div>
       </div>
 
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select name="listing[category]" class="form-select" required>
+          <option value="Trending">Trending</option>
+          <option value="Rooms">Rooms</option>
+          <option value="Iconic">Iconic</option>
+          <option value="Mountains">Mountains</option>
+          <option value="Castles">Castles</option>
+          <option value="Camping">Camping</option>
+          <option value="Farms">Farms</option>
+          <option value="Arctic">Arctic</option>
+          <option value="Domes">Domes</option>
+          <option value="Boats">Boats</option>
+        </select>
+        <div class="invalid-feedback">Please select a category</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Amenities</label>
+        <div class="row">
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Fast Wi-Fi" id="amenity1">
+              <label class="form-check-label" for="amenity1">Fast Wi-Fi</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Kitchen" id="amenity2">
+              <label class="form-check-label" for="amenity2">Kitchen</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Free parking" id="amenity3">
+              <label class="form-check-label" for="amenity3">Free parking</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Air conditioning" id="amenity4">
+              <label class="form-check-label" for="amenity4">Air conditioning</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Pool" id="amenity5">
+              <label class="form-check-label" for="amenity5">Pool</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hot tub" id="amenity6">
+              <label class="form-check-label" for="amenity6">Hot tub</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Patio or balcony" id="amenity7">
+              <label class="form-check-label" for="amenity7">Patio or balcony</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <button class="btn btn-primary add-btn mt-3">Add</button>
     </form>
   </div>
