@@ -78,7 +78,7 @@ body {
   transform: rotate(45deg);
 }
 
-/* Search Bar Refinement - Bright */
+
 .search-inp-custom {
   background: var(--accent-soft) !important;
   border: 1px solid rgba(255, 77, 77, 0.1) !important;
@@ -229,13 +229,13 @@ body {
 }
 
 /* Map */
-.map {
+#map {
   border-radius: 1.5rem;
   overflow: hidden;
   border: 2px solid var(--accent-soft);
   margin-top: 2rem;
-  width: 100% !important;
   height: 450px !important;
+  width: 100% !important;
 }
 
 /* Airbnb Style Enhancements */
@@ -379,4 +379,80 @@ body {
   .btns a {
     width: 100%;
   }
+}
+
+/* Custom Map Marker */
+.custom-map-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+}
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  background-color: var(--accent-color);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  position: absolute;
+}
+
+.marker-pin::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.marker-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 77, 77, 0.5);
+  border-radius: 50%;
+  z-index: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Mapbox Popup Styling */
+.mapboxgl-popup-content {
+  border-radius: 1rem !important;
+  padding: 1rem !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  border: none !important;
+}
+
+.mapboxgl-popup-content h5 {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.mapboxgl-popup-content p {
+  margin-bottom: 0;
+  color: var(--text-dim);
 }
