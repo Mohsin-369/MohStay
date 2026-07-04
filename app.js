@@ -104,6 +104,10 @@ app.use("/listings/:id/reviews", reviewRouter);
 //User
 app.use("/", userRouter);
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 //Bookings
 app.use("/listings/:id/bookings", bookingRouter);
 
