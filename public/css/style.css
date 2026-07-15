@@ -457,7 +457,6 @@ body {
   color: var(--text-dim);
 }
 
-/* Responsive Navbar branding for Phone Web App */
 @media (max-width: 576px) {
   .navbar-brand .brand-text {
     display: none;
