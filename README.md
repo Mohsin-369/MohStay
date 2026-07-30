@@ -143,10 +143,3 @@ To run **MohStay** locally on your machine, follow these steps:
     Your server should now be running at `http://localhost:8080` (or the configured port).
 
 ---
-
-## 🔒 Security Best Practices Implemented
-
-*   **Authentication & Hashing:** Passport-Local-Mongoose automatically salts and hashes user passwords utilizing PBKDF2.
-*   **Input Sanitization:** Express request bodies are validated strictly via Joi models before touching controller logic to prevent injection.
-*   **Authorization Layers:** Middleware prevents non-owners from editing, updating, or deleting listing details or reviews.
-*   **Session Management:** Secure cookies store session identifiers linked to a robust server-side Mongo store via `connect-mongo`.
