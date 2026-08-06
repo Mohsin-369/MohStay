@@ -1,4 +1,4 @@
-# 🏡 MohStay — Premium Homestay Booking Platform
+9# 🏡 MohStay — Premium Homestay Booking Platform
 
 [![Node.js](https://img.shields.io/badge/Node.js-v24.13-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-v5.2-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
@@ -142,4 +142,3 @@ To run **MohStay** locally on your machine, follow these steps:
     ```
     Your server should now be running at `http://localhost:8080` (or the configured port).
 
----
