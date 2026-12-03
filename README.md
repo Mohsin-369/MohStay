@@ -143,4 +143,3 @@ To run **MohStay** locally on your machine, follow these steps:
     Your server should now be running at `http://localhost:8080` (or the configured port).
 
 ---
----
