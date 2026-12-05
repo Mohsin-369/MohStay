@@ -8,7 +8,7 @@
 
 Welcome to **MohStay**, a full-featured, secure, and modern travel accommodation web application similar to Airbnb. Built from the ground up using the **MVC (Model-View-Controller)** architecture, MohStay enables users to discover, list, book, and review homestays around the globe with seamless map visualization and media uploads.
 
----
+
 
 ## ✨ Features at a Glance
 
